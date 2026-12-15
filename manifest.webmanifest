@@ -1,0 +1,14 @@
+{
+  "name": "HEARTLINES — Your Choices, Your Story",
+  "short_name": "HEARTLINES",
+  "description": "An interactive romance story where every choice leaves a trace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17111f",
+  "theme_color": "#17111f",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
