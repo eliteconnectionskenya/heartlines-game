@@ -29,3 +29,5 @@ Serve this folder with any static web server. The service worker and install pro
 ## Notes
 
 This is an early playable foundation. Progress is stored on the player's device; it is not synced between devices. The current sound control is a placeholder. Advertising is intentionally not included in this first build. Ad integration should follow real gameplay and retention validation, and must use an ad network's approved format and policy-compliant placements.
+
+Deployment refresh: GitHub connection reauthorized on 2026-12-16.
