@@ -22,7 +22,15 @@
     <footer class="app-footer"><span>HEARTLINES</span><span>Every choice leaves a trace.</span></footer>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js" defer></script>
+  <script>
+    window.addEventListener("error", function (event) {
+      var game = document.getElementById("game");
+      if (game) {
+        game.innerHTML = '<div style="padding:28px 18px;text-align:center;color:#fff"><h2>HEARTLINES could not start</h2><p style="color:#d9c9dc">A script error stopped the game from loading.</p><p style="font-size:12px;color:#f0a4cc;word-break:break-word">' + String(event.message || "Unknown script error") + '</p><button onclick="location.reload()" style="padding:12px 18px;border:0;border-radius:10px">Reload game</button></div>';
+      }
+    });
+  </script>
+  <script src="./app.js" defer onerror="document.getElementById('game').innerHTML='<div style=&quot;padding:28px;color:white;text-align:center&quot;><h2>HEARTLINES could not load its game script</h2><p>Please try again shortly.</p></div>'"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
