@@ -1,40 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#17111f">
-  <meta name="description" content="HEARTLINES — your choices, your story. An interactive romance game.">
-  <title>HEARTLINES — Your choices. Your story.</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=20261218-3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17111f">
+<meta name="description" content="HEARTLINES — your choices, your story. An interactive romance game.">
+<title>HEARTLINES — Your choices. Your story.</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css?v=20261218-4">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="wordmark" href="./" aria-label="Heartlines home">HEART<span>LINES</span></a>
-      <div class="topbar-right"><span class="episode-label" id="chapter-label">YOUR STORY BEGINS</span><button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Sound">♫</button></div>
-    </header>
-    <main id="game" class="game-stage" aria-live="polite">
-      <section class="loading-screen"><div class="heart-mark">♥</div><p>Opening your story…</p></section>
-    </main>
-    <footer class="app-footer"><span>HEARTLINES</span><span>Every choice leaves a trace.</span></footer>
-  </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script>
-    window.addEventListener("error", function (event) {
-      var game = document.getElementById("game");
-      if (game) {
-        game.innerHTML = '<div style="padding:28px 18px;text-align:center;color:#fff"><h2>HEARTLINES could not start</h2><p style="color:#d9c9dc">A script error stopped the game from loading.</p><p style="font-size:12px;color:#f0a4cc;word-break:break-word">' + String(event.message || "Unknown script error") + '</p><button onclick="location.reload()" style="padding:12px 18px;border:0;border-radius:10px">Reload game</button></div>';
-      }
-    });
-  </script>
-  <script src="./app.js?v=20261218-3" defer onerror="document.getElementById('game').innerHTML='<div style=&quot;padding:28px;color:white;text-align:center&quot;><h2>HEARTLINES could not load its game script</h2><p>Please try again shortly.</p></div>'"></script>
-  <script>
-    if ("serviceWorker" in navigator && location.protocol !== "file:") {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-    }
-  </script>
+<div class="app-shell">
+<header class="topbar"><a class="wordmark" href="./" aria-label="Heartlines home">HEART<span>LINES</span></a><div class="topbar-right"><span class="episode-label" id="chapter-label">YOUR STORY BEGINS</span><button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Sound">♫</button></div></header>
+<main id="game" class="game-stage" aria-live="polite"><section class="loading-screen"><div class="heart-mark">♥</div><p>Opening your story…</p></section></main>
+<footer class="app-footer"><span>HEARTLINES</span><span>Every choice leaves a trace.</span></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  function showError(message, source, line) {
+    var game = document.getElementById('game');
+    if (!game) return;
+    game.innerHTML = '<div style="padding:28px 18px;text-align:center;color:#fff"><h2>HEARTLINES could not start</h2><p style="color:#d9c9dc">The game script reported an error.</p><p style="font-size:12px;color:#f0a4cc;word-break:break-word">' + String(message || 'Unknown error') + '</p><p style="font-size:11px;color:#bdaabd">' + String(source || '') + ' ' + String(line || '') + '</p><button onclick="location.reload()" style="padding:12px 18px;border:0;border-radius:10px">Reload game</button></div>';
+  }
+  window.addEventListener('error', function (event) {
+    if (event.message) showError(event.message, event.filename, event.lineno);
+  });
+  function loadGame() {
+    var script = document.createElement('script');
+    script.src = './app.js?v=20261218-4';
+    script.onerror = function () { showError('The game script could not be downloaded.', script.src); };
+    document.body.appendChild(script);
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (registrations) {
+      return Promise.all(registrations.map(function (registration) { return registration.unregister(); }));
+    }).then(function () {
+      if ('caches' in window) return caches.keys().then(function (keys) { return Promise.all(keys.map(function (key) { return caches.delete(key); })); });
+    }).then(loadGame).catch(loadGame);
+  } else {
+    loadGame();
+  }
+})();
+</script>
 </body>
 </html>
