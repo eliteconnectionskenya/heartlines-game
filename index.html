@@ -8,7 +8,7 @@
   <title>HEARTLINES — Your choices. Your story.</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=20261218-3">
 </head>
 <body>
   <div class="app-shell">
@@ -30,7 +30,7 @@
       }
     });
   </script>
-  <script src="./app.js?v=20261216-2" defer onerror="document.getElementById('game').innerHTML='<div style=&quot;padding:28px;color:white;text-align:center&quot;><h2>HEARTLINES could not load its game script</h2><p>Please try again shortly.</p></div>'"></script>
+  <script src="./app.js?v=20261218-3" defer onerror="document.getElementById('game').innerHTML='<div style=&quot;padding:28px;color:white;text-align:center&quot;><h2>HEARTLINES could not load its game script</h2><p>Please try again shortly.</p></div>'"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
