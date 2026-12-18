@@ -14,7 +14,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#56304f 0%,#211526 42%,#100d16
 .pink{color:#f3a1cf}.intro-tag{font-family:'Playfair Display',serif;color:#f8d9e9;font-size:19px;margin:4px 0 13px}
 .intro-screen .hero-sub{margin:0 auto;max-width:440px}
 .intro-preview{margin:24px auto 18px;max-width:720px}
-.cinema{height:clamp(245px,42vw,390px);position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(180deg,#15132405 45%,#110d19e8 100%),url('./assets/apartment-party.webp') center 53%/cover,radial-gradient(ellipse at 50% 42%,#b36b8b,#342441 68%,#171526);box-shadow:0 22px 65px #05030a99;isolation:isolate}
+.cinema{height:clamp(245px,42vw,390px);position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(180deg,#15132405 45%,#110d19e8 100%),url('./assets/apartment-party.svg') center 53%/cover,radial-gradient(ellipse at 50% 42%,#b36b8b,#342441 68%,#171526);box-shadow:0 22px 65px #05030a99;isolation:isolate}
 .cinema:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140e1b66,transparent 35%,transparent 65%,#140e1b55),linear-gradient(0deg,#130e1b 0%,transparent 50%);z-index:-1}
 .cinema:after{content:"";position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 40%,#fff2 49%,transparent 55%);animation:cinema-shine 9s ease-in-out infinite;pointer-events:none}
 .cinema.balcony{background:linear-gradient(180deg,#15132422 20%,#110d19ee 100%),radial-gradient(circle at 77% 20%,#f4d7ad 0 5%,transparent 5.5%),radial-gradient(ellipse at 75% 60%,#7d6a9c 0,transparent 36%),linear-gradient(130deg,#171b37,#5b5277 48%,#1d1b36)}
